@@ -1,13 +1,36 @@
-import { Text, TouchableOpacity, TouchableOpacityProps } from 'react-native'
+import { ActivityIndicator, Text, TouchableOpacity } from 'react-native';
+import { colors } from '@/src/theme';
 
-interface BtnProps extends TouchableOpacityProps {
-    label: string
-}
+type ButtonProps = {
+  label: string;
+  onPress?: () => void;
+  disabled?: boolean;
+  loading?: boolean;
+  variant?: 'primary' | 'secondary';
+};
 
-export default function Button({label, ...props}: BtnProps) {
+export default function Button({ label, onPress, disabled, loading, variant = 'primary' }: ButtonProps) {
+  const primary = variant === 'primary';
   return (
-    <TouchableOpacity className='h-14 bg-blue-500 items-center justify-center' {...props}>
-        <Text className='text-white uppercase text-xl font-extrabold'>{label}</Text>
+    <TouchableOpacity
+      onPress={onPress}
+      disabled={disabled || loading}
+      activeOpacity={0.85}
+      style={{
+        width: '100%',
+        height: 52,
+        borderRadius: 26,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: primary ? colors.red : colors.surface,
+        opacity: disabled ? 0.5 : 1,
+      }}
+    >
+      {loading ? (
+        <ActivityIndicator color="white" />
+      ) : (
+        <Text style={{ color: 'white', fontWeight: '700', fontSize: 16 }}>{label}</Text>
+      )}
     </TouchableOpacity>
-  )
+  );
 }

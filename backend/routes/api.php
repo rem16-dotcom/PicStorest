@@ -10,6 +10,7 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', [AuthController::class, 'user']);
+    Route::post('/user/avatar', [AuthController::class, 'updateAvatar']);
 
     Route::get('/post', [PostController::class, 'getAllPost']);
     Route::get('/post/{id}', [PostController::class, 'getPost']);

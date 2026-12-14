@@ -11,7 +11,8 @@ class PostController extends Controller
     // Get all posts
     public function getAllPost()
     {
-        $posts = Post::latest()
+        $posts = Post::with('user')
+            ->latest()
             ->get();
 
         return response()->json([
